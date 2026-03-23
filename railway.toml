@@ -1,0 +1,17 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacksPlan.phases.setup]
+nixPkgs = ["ffmpeg", "python311"]
+
+[deploy]
+startCommand = "gunicorn app:app --workers 2 --timeout 600 --bind 0.0.0.0:$PORT"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 30
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[environments.production.variables]
+FLASK_ENV = "production"
+MAX_FILE_MB = "100"
+CLEANUP_HOURS = "2"
